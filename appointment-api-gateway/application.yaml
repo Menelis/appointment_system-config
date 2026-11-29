@@ -66,7 +66,7 @@ springdoc:
       - name: appointment-service
         url: http://localhost:9003/appointment-service/v3/api-docs
 
-logging:
-  level:
-    root: trace
+#logging:
+#  level:
+#    root: trace
 
