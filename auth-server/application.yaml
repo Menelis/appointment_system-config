@@ -3,7 +3,7 @@ spring:
     name: auth-server
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/auth_db
+    url: jdbc:postgresql://localhost:5434/auth_db
     username: postgres
     password: ${db_password}
 
