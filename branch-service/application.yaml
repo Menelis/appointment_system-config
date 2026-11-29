@@ -22,9 +22,6 @@ springdoc:
     operations-sorter: method
     doc-expansion: none
 
-server:
-  port: 9002
-
 app:
   open-api:
     info:
