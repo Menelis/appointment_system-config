@@ -69,8 +69,6 @@ app:
     confirmed-template: "Dear %s,<br/><br/> Your appointment at branch: %s for date:%s at slot: %s.<br/> Your reference number is: %s <br/> Appointment status is: <b>%s</b>. <br/>We looking forward in seeing you.<br/></br/><br/>%s<br/><br/>%s"
     cancellation-template: "Dear %s,<br/><br/> Your appointment at branch: %s for date:%s at slot: %s has been <b>CANCELLED</b> due to reason: %s.<br/>Thank You for your effort in making the appointment.<br/></br/><br/>%s<br/><br/>%s"
 
-
-
 logging:
   level:
     root: info
