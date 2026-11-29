@@ -13,6 +13,7 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
+
 springdoc:
   api-docs:
     path: /branch-service/v3/api-docs
