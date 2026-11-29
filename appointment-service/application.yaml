@@ -1,0 +1,80 @@
+infrastructure:
+  env: dev
+
+spring:
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/appointment_db
+    username: postgres
+    password: ${db_password}
+
+  kafka:
+    bootstrap-servers:
+      - localhost:29092
+    producer:
+      acks: -1
+      batch-size: 100
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+      compression-type: zstd
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
+
+  # Service intercommunication
+  grpc:
+    client:
+      channel:
+        auth-service:
+          target: "static://localhost:9090"
+        branch-service:
+          target: "static://localhost:9091"
+    server:
+      port: 9089
+
+springdoc:
+  api-docs:
+    path: /appointment-service/v3/api-docs
+  swagger-ui:
+    path: /appointment-service/swagger-ui.html
+    operations-sorter: method
+    doc-expansion: none
+
+app:
+  open-api:
+    info:
+      title: Appointment Service
+      description: Appointment Service
+      version: 1.0.0
+
+  white-list:
+    - "/appointment-service/swagger-ui/**"
+    - "/appointment-service/v3/api-docs/**"
+
+  admin-routes:
+    - "/api/v1/appointment/admin/**"
+
+  kafka:
+    topic:
+      outgoing:
+        notification: ${infrastructure.env}-appointment-notifications
+
+
+
+logging:
+  level:
+    root: info
+    co.appointment: trace
+    org.flywaydb: trace
+    org.springframework.jdbc: trace
+
+    org.springframework.grpc: TRACE
+    org.springframework.grpc.client: TRACE
+
+    # Underlying gRPC Java Channels, Name Resolvers & Load Balancers
+    io.grpc: TRACE
+    io.grpc.Channel: TRACE
+    io.grpc.netty: TRACE
