@@ -70,6 +70,7 @@ app:
     -
       # Public Client for UI
       client-id: appointment-ui-${infrastructure.env}
+      client-name: appointment-ui-${infrastructure.env}
       client-authentication-methods:
         - "none"
       authorization-grant-types:
@@ -90,6 +91,7 @@ app:
         refresh-token-time-to-live: 1 # in days
     -
       client-id: appointment-client-${infrastructure.env}
+      client-name: appointment-client-${infrastructure.env}
       client-secret: "${appointment_client_secret}"
       client-authentication-methods:
         - "none"
