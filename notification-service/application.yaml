@@ -31,6 +31,7 @@ spring:
     properties:
       security.protocol: PLAINTEXT
       sasl.mechanism: PLAIN
+
   # Service intercommunication
   grpc:
     client:
@@ -69,6 +70,7 @@ app:
 
   mail:
     from-address: ${spring.mail.username}
+
   message-template:
     verify-template: Hi %s,<br/><br/> Welcome to Appointment System.To complete registration process click <a href='%s'>here</a> to verify your account.<br/></br/><br/><br/> %s
     reset-password-template: Hi %s,<br/><br/> We have received your request to reset your password.Please click <a href='%s'>here</a> to reset your password.<br/></br/><br/> %s
