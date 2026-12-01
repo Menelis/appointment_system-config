@@ -2,7 +2,6 @@ infrastructure:
   env: dev
 
 spring:
-
   datasource:
     url: jdbc:postgresql://localhost:5434/appointment_db
     username: postgres
@@ -61,8 +60,6 @@ app:
     topic:
       outgoing:
         notification: ${infrastructure.env}-appointment-notifications
-
-
 
 logging:
   level:
