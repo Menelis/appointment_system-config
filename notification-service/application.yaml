@@ -67,19 +67,6 @@ app:
             - bookingCancelled
             - passwordReset
 
-    consumer:
-      topic:
-        name: ${infrastructure.env}-appointment-notifications
-        topic-header-filter:
-          header-key: eventType
-          header-values:
-            - verifyEmail
-            - bookingConfirmed
-            - bookingPendingConfirmation
-            - bookingCancelled
-            - passwordReset
-        dlt-topic: ${app.kafka.topic.name}-dlt
-
   mail:
     from-address: ${spring.mail.username}
   message-template:
@@ -88,15 +75,3 @@ app:
     pending-confirmation-template: "Dear %s,<br/><br/> Thank you for making an appointment at branch: %s for date:%s at slot: %s.<br/> Your reference number is: %s <br/> Appointment status is:<b>%s</b>.<br/> You will get a notification with the progress of your appointment.<br/></br/><br/> %s<br/><br/>%s"
     confirmed-template: "Dear %s,<br/><br/> Your appointment at branch: %s for date:%s at slot: %s.<br/> Your reference number is: %s <br/> Appointment status is: <b>%s</b>. <br/>We looking forward in seeing you.<br/></br/><br/>%s<br/><br/>%s"
     cancellation-template: "Dear %s,<br/><br/> Your appointment at branch: %s for date:%s at slot: %s has been <b>CANCELLED</b> due to reason: %s.<br/>Thank You for your effort in making the appointment.<br/></br/><br/>%s<br/><br/>%s"
-
-logging:
-  level:
-    root: info
-    co.appointment: trace
-    org.springframework.grpc: TRACE
-#    org.springframework.grpc.client: TRACE
-#
-#      # Underlying gRPC Java Channels, Name Resolvers & Load Balancers
-#    io.grpc: TRACE
-#    io.grpc.Channel: TRACE
-#    io.grpc.netty: TRACE
