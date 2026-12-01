@@ -18,6 +18,12 @@ spring:
       max-poll-records: 10
       properties:
         max.poll.interval.ms: 600000
+    producer:
+      acks: -1
+      batch-size: 100
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+      compression-type: zstd
     listener:
       ack-mode: manual_immediate
       concurrency: 1
