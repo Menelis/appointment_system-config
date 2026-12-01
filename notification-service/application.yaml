@@ -54,6 +54,19 @@ spring:
 app:
   app-url: http://localhost:4200/# # Hash Routing work around
   kafka:
+    topic:
+      incoming:
+        topic-name: ${infrastructure.env}-appointment-notifications
+        dlt-topic: ${app.kafka.topic.incoming.topic-name}-dlt
+        topic-header-filter:
+          header-key: eventType
+          header-values:
+            - verifyEmail
+            - bookingConfirmed
+            - bookingPendingConfirmation
+            - bookingCancelled
+            - passwordReset
+
     consumer:
       topic:
         name: ${infrastructure.env}-appointment-notifications
@@ -65,6 +78,7 @@ app:
             - bookingPendingConfirmation
             - bookingCancelled
             - passwordReset
+        dlt-topic: ${app.kafka.topic.name}-dlt
 
   mail:
     from-address: ${spring.mail.username}
