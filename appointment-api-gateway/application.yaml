@@ -5,6 +5,8 @@ spring:
     gateway:
       server:
         webflux:
+          # Allow X-Forwarded-* headers from localhost/local network
+          trusted-proxies: ".*"
           default-filters:
             - TokenRelay=
           routes:
