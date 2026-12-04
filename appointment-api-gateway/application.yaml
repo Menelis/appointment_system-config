@@ -60,8 +60,11 @@ springdoc:
       - name: gateway-service
         url: ${springdoc.api-docs.path}
       - name: auth-service
-        url: http://localhost:9000/auth-service/v3/api-docs
+        url: http://localhost:9000/v3/api-docs
+        #url: http://localhost:9000/auth-service/v3/api-docs
       - name: branch-service
-        url: http://localhost:9002/branch-service/v3/api-docs
+        url: http://localhost:9002/v3/api-docs
+        #url: http://localhost:9002/branch-service/v3/api-docs
       - name: appointment-service
-        url: http://localhost:9003/appointment-service/v3/api-docs
+        url: http://localhost:9003/v3/api-docs
+        #url: http://localhost:9003/appointment-service/v3/api-docs
