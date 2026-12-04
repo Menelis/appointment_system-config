@@ -33,3 +33,6 @@ app:
     - "/v3/api-docs/**"
   admin-routes:
     - "/api/v1/admin/branches/**"
+
+server:
+  forward-headers-strategy: framework
