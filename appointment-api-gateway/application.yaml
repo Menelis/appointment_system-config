@@ -31,6 +31,7 @@ app:
   cors:
     allowed-origins:
       - http://localhost:4200 # UI
+      - http://localhost:9000
     allowed-methods:
       - "*"
     allowed-headers:
