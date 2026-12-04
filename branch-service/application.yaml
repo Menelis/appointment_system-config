@@ -33,3 +33,11 @@ app:
     - "/branch-service/v3/api-docs/**"
   admin-routes:
     - "/api/v1/admin/branches/**"
+
+  cors:
+    allowed-origins:
+      - http://localhost:9001 # Gateway
+    allowed-headers:
+      - "*"
+    allowed-methods:
+      - "*"
