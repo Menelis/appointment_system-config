@@ -16,9 +16,9 @@ spring:
 
 springdoc:
   api-docs:
-    path: /branch-service/v3/api-docs
+    path: /v3/api-docs
   swagger-ui:
-    path: /branch-service/swagger-ui.html
+    path: /swagger-ui.html
     operations-sorter: method
     doc-expansion: none
 
@@ -29,15 +29,7 @@ app:
       description: Appointment Branch Service
       version: 1.0.0
   white-list:
-    - "/branch-service/swagger-ui/**"
-    - "/branch-service/v3/api-docs/**"
+    - "/swagger-ui/**"
+    - "/v3/api-docs/**"
   admin-routes:
     - "/api/v1/admin/branches/**"
-
-  cors:
-    allowed-origins:
-      - http://localhost:9001 # Gateway
-    allowed-headers:
-      - "*"
-    allowed-methods:
-      - "*"

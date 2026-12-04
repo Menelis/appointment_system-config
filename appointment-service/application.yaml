@@ -36,9 +36,9 @@ spring:
 
 springdoc:
   api-docs:
-    path: /appointment-service/v3/api-docs
+    path: /v3/api-docs
   swagger-ui:
-    path: /appointment-service/swagger-ui.html
+    path: /swagger-ui.html
     operations-sorter: method
     doc-expansion: none
 
@@ -50,8 +50,8 @@ app:
       version: 1.0.0
 
   white-list:
-    - "/appointment-service/swagger-ui/**"
-    - "/appointment-service/v3/api-docs/**"
+    - "/swagger-ui/**"
+    - "/v3/api-docs/**"
 
   admin-routes:
     - "/api/v1/appointment/admin/**"
