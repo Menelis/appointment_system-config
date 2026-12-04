@@ -96,7 +96,7 @@ app:
       client-name: appointment-client-${infrastructure.env}
       client-secret: "${appointment_client_secret}"
       client-authentication-methods:
-        - "none"
+        - "client_secret_post"
       authorization-grant-types:
         - "password"
         - "refresh_token"
