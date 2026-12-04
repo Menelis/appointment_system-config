@@ -13,13 +13,19 @@ spring:
             - id: branch-service-docs
               uri: http://localhost:9002
               predicates:
-                -  Path=/v3/api-docs/branch-service
+                - Path=/v3/api-docs/branch-service
               filters:
                 - RewritePath=/v3/api-docs/branch-service, /v3/api-docs
             - id: branch-service
               uri: http://localhost:9002
               predicates:
                 - Path=/api/v1/branches/**,/api/v1/admin/branches/**,/api/v1/provinces/**,/api/v1/cities/**
+            - id: appointment-service
+              uri: http://localhost:9003
+              predicates:
+                - Path=/v3/api-docs/appointment-service
+              filters:
+                - RewritePath=/v3/api-docs/appointment-service, /v3/api-docs
             - id: appointment-service
               uri: http://localhost:9003
               predicates:
@@ -47,13 +53,6 @@ app:
   white-list:
     - "/v3/api-docs/**"
     - "/swagger-ui/**"
-    #- "/auth-service/swagger-ui/**"
-    #- "/auth-service/v3/api-docs/**"
-#    - "/api/v1/account/**"
-#    - "/branch-service/swagger-ui/**"
-#    - "/branch-service/v3/api-docs/**"
-#    - "/appointment-service/swagger-ui/**"
-#    - "/appointment-service/v3/api-docs/**"
   admin-routes:
     - "/api/v1/branch/admin/**"
 
@@ -69,9 +68,7 @@ springdoc:
         url: ${springdoc.api-docs.path}
       - name: branch-service
         url: /v3/api-docs/branch-service
-      #- name: branch-service
-        #url: http://localhost:9002/branch-service/v3/api-docs
       - name: auth-service
         url: http://localhost:9000/v3/api-docs
       - name: appointment-service
-        url: http://localhost:9003/appointment-service/v3/api-docs
+        url: /v3/api-docs/appointment-service
