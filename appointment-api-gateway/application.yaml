@@ -39,8 +39,8 @@ app:
   white-list:
     - "/v3/api-docs/**"
     - "/swagger-ui/**"
-    - "/auth-service/swagger-ui/**"
-    - "/auth-service/v3/api-docs/**"
+    #- "/auth-service/swagger-ui/**"
+    #- "/auth-service/v3/api-docs/**"
     - "/api/v1/account/**"
     - "/branch-service/swagger-ui/**"
     - "/branch-service/v3/api-docs/**"
