@@ -118,3 +118,12 @@ server:
   error:
     whitelabel:
       enabled: true
+
+logging:
+  level:
+    # Core Spring Authorization Server (OAuth2/OIDC endpoints, token generation, .well-known)
+    org.springframework.security.oauth2.server.authorization: TRACE
+    # Spring Security filter chain & authentication/authorization decisions
+    org.springframework.security: TRACE
+    # Optional: HTTP request/response headers & parameters
+    org.springframework.web: DEBUG
