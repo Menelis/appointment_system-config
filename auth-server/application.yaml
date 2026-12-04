@@ -40,7 +40,8 @@ app:
     reset-password-email-template: Hi %s,<br/><br/> We have received your request to reset your password.Please click <a href='%s'>here</a> to reset your password.<br/></br/><br/> %s
   cors:
     allowed-origins:
-      - http://localhost:4200
+      - http://localhost:4200 #UI
+      - http://localhost:9001 # Gateway
     allowed-methods:
       - POST
       - GET
