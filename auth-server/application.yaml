@@ -26,10 +26,9 @@ spring:
 
 springdoc:
   api-docs:
-    path: /auth-service/v3/api-docs
-    #path: /auth-service/v3/api-docs
+    path: /v3/api-docs #/auth-service/v3/api-docs
   swagger-ui:
-    path: /auth-service/swagger-ui.html
+    path: /swagger-ui.html #/auth-service/swagger-ui.html
     #path: /auth-service/swagger-ui.html
     operations-sorter: method
     doc-expansion: none
