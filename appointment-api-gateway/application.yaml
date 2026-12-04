@@ -10,12 +10,6 @@ spring:
           default-filters:
             - TokenRelay=
           routes:
-            - id: auth-service-docs
-              uri: http://localhost:9000
-              predicates:
-                - Path=/v3/api-docs/auth-service
-              filters:
-                - RewritePath=/v3/api-docs/auth-service, /v3/api-docs
             - id: branch-service-docs
               uri: http://localhost:9002
               predicates:
@@ -76,6 +70,6 @@ springdoc:
       - name: branch-service
         url: /v3/api-docs/branch-service
       - name: auth-service
-        url: /v3/api-docs/auth-service
+        url: http://localhost:9000/v3/api-docs
       - name: appointment-service
         url: /v3/api-docs/appointment-service

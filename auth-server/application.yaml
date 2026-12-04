@@ -101,7 +101,6 @@ server:
   error:
     whitelabel:
       enabled: true
-  forward-headers-strategy: framework
 
 logging:
   level:
