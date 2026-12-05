@@ -6,7 +6,9 @@ management:
 
 spring:
   cache:
-    cache-names: provinces,cities
+    cache-names:
+      - provinces
+      - cities
     caffeine:
       spec: maximumSize=5000,expireAfterWrite=24h,recordStats
 
