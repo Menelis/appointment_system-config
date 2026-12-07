@@ -34,8 +34,10 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
-          issuer-uri: http://127.0.0.1:9000
+          issuer-uri: http://localhost:9090/realms/DEV
+          jwt-set-uri: http://localhost:9090/realms/DEV/protocol/openid-connect/certs
+          #jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
+          #issuer-uri: http://127.0.0.1:9000
 app:
   open-api:
     info:
@@ -69,7 +71,5 @@ springdoc:
         url: ${springdoc.api-docs.path}
       - name: branch-service
         url: /v3/api-docs/branch-service
-      - name: auth-service
-        url: http://localhost:9000/v3/api-docs
       - name: appointment-service
         url: /v3/api-docs/appointment-service
