@@ -22,7 +22,7 @@ spring:
 
   grpc:
     server:
-      port: 9090
+      port: 9191 #9090
 
 springdoc:
   api-docs:
