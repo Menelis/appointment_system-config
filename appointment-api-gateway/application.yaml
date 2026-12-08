@@ -30,12 +30,13 @@ spring:
               uri: http://localhost:9003
               predicates:
                 - Path=/api/v1/appointments/**,/api/v1/slots/**
+
   security:
     oauth2:
       resourceserver:
         jwt:
+          jwk-set-uri: http://localhost:9090/realms/DEV/protocol/openid-connect/certs
           issuer-uri: http://localhost:9090/realms/DEV
-          jwt-set-uri: http://localhost:9090/realms/DEV/protocol/openid-connect/certs
           #jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
           #issuer-uri: http://127.0.0.1:9000
 app:
