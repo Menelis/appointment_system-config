@@ -34,6 +34,7 @@ spring:
         branch-service:
           target: "static://localhost:9091"
     server:
+      enabled: false
       port: 9089
 
 springdoc:
