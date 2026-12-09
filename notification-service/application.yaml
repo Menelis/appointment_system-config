@@ -60,11 +60,9 @@ app:
         topic-header-filter:
           header-key: eventType
           header-values:
-            - verifyEmail
             - bookingConfirmed
             - bookingPendingConfirmation
             - bookingCancelled
-            - passwordReset
 
   mail:
     from-address: ${spring.mail.username}
