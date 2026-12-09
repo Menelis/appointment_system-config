@@ -36,8 +36,6 @@ spring:
   grpc:
     client:
       channel:
-        auth-service:
-          target: "static://localhost:9090"
         branch-service:
           target: "static://localhost:9091"
         appointment-service:
@@ -72,8 +70,21 @@ app:
     from-address: ${spring.mail.username}
 
   message-template:
-    verify-template: Hi %s,<br/><br/> Welcome to Appointment System.To complete registration process click <a href='%s'>here</a> to verify your account.<br/></br/><br/><br/> %s
-    reset-password-template: Hi %s,<br/><br/> We have received your request to reset your password.Please click <a href='%s'>here</a> to reset your password.<br/></br/><br/> %s
     pending-confirmation-template: "Dear %s,<br/><br/> Thank you for making an appointment at branch: %s for date:%s at slot: %s.<br/> Your reference number is: %s <br/> Appointment status is:<b>%s</b>.<br/> You will get a notification with the progress of your appointment.<br/></br/><br/> %s<br/><br/>%s"
     confirmed-template: "Dear %s,<br/><br/> Your appointment at branch: %s for date:%s at slot: %s.<br/> Your reference number is: %s <br/> Appointment status is: <b>%s</b>. <br/>We looking forward in seeing you.<br/></br/><br/>%s<br/><br/>%s"
     cancellation-template: "Dear %s,<br/><br/> Your appointment at branch: %s for date:%s at slot: %s has been <b>CANCELLED</b> due to reason: %s.<br/>Thank You for your effort in making the appointment.<br/></br/><br/>%s<br/><br/>%s"
+
+  auth-servers:
+    keycloak: &auth-keycloak
+      token-url: http://localhost:9090/realms/DEV/protocol/openid-connect/token
+      properties:
+        "client_id": "appointment-system-dev"
+        "grant_type": "password"
+        "username": "service-account-appointment-service"
+        "password": "${appointment_service_user_password}"
+
+  keycloak-admin:
+    base-url: http://localhost:9090/admin/realms/DEV
+    enabled: true
+    connect-timeout-millis: 30000
+    oauth2: *auth-keycloak
