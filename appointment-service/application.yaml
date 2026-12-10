@@ -45,7 +45,23 @@ springdoc:
     operations-sorter: method
     doc-expansion: none
 
+auth-servers:
+  keycloak: &auth-keycloak
+    token-url: http://localhost:9090/realms/DEV/protocol/openid-connect/token
+    properties:
+      "client_id": "appointment-admin-cli"
+      "grant_type": "password"
+      "username": "svc-appointment@test.appointment.co"
+      "password": "${appointment_service_user_password}"
+
 app:
+
+  # Keycloak Admin Api for user details
+  keycloak-admin:
+    base-url: http://localhost:9090/admin/realms/DEV
+    connect-timeout-millis: 30000
+    oauth2: *auth-keycloak
+
   open-api:
     info:
       title: Appointment Service
@@ -63,3 +79,8 @@ app:
     topic:
       outgoing:
         notification: ${infrastructure.env}-appointment-notifications
+
+
+logging:
+  level:
+    co.appointment: TRACE

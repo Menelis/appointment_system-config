@@ -76,13 +76,13 @@ app:
     keycloak: &auth-keycloak
       token-url: http://localhost:9090/realms/DEV/protocol/openid-connect/token
       properties:
-        "client_id": "appointment-system-dev"
+        "client_id": "appointment-admin-cli"
         "grant_type": "password"
-        "username": "service-account-appointment-service"
+        "username": "svc-appointment@test.appointment.co"
         "password": "${appointment_service_user_password}"
 
+  # Keycloak Admin Api for user details
   keycloak-admin:
     base-url: http://localhost:9090/admin/realms/DEV
-    enabled: true
     connect-timeout-millis: 30000
     oauth2: *auth-keycloak
