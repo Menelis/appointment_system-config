@@ -1,0 +1,27 @@
+auth-servers:
+  keycloak: &oauth-keycloak
+    token-url: http://localhost:9090/realms/${app.realm}/protocol/openid-connect/token
+    properties:
+      "client_id": "appointment-admin-cli"
+      "grant_type": "password"
+      "username": "svc-appointment@test.appointment.co"
+      "password": "${appointment_service_user_password}"
+
+app:
+  realm: DEV
+  base-url: http://localhost:9090
+  enabled: true
+  connect-time-out-millis: 30000
+  oauth2: *oauth-keycloak
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    doc-expansion: none
+
+logging:
+  level:
+    co.appointment: TRACE
