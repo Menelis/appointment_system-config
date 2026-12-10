@@ -1,9 +1,15 @@
-infrastructure:
-  env: dev
-
 spring:
-  config:
-    import[1]: vault://secret/appointment-system/shared/${infrastructure.env}
+
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      kv:
+        enabled: true
+        backend: secret
+        default-context: ""
+        application-name: ""
 
 auth-servers:
   keycloak: &oauth-keycloak
