@@ -27,7 +27,6 @@ spring:
         jwt:
           jwk-set-uri: http://localhost:9090/realms/DEV/protocol/openid-connect/certs
           issuer-uri: http://localhost:9090/realms/DEV
-          #jwk-set-uri: http://127.0.0.1:9000/oauth2/jwks
 
 springdoc:
   api-docs:
@@ -48,9 +47,6 @@ app:
     - "/v3/api-docs/**"
   admin-routes:
     - "/api/v1/admin/branches/**"
-
-server:
-  forward-headers-strategy: framework
 
 logging:
   level:

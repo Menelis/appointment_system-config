@@ -63,6 +63,3 @@ app:
     topic:
       outgoing:
         notification: ${infrastructure.env}-appointment-notifications
-
-server:
-  forward-headers-strategy: framework
