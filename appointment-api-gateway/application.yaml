@@ -84,3 +84,5 @@ springdoc:
         url: /v3/api-docs/branch-service
       - name: appointment-service
         url: /v3/api-docs/appointment-service
+      - name: registration-service
+        url: /v3/api-docs/registration-service
