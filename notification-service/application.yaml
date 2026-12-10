@@ -2,8 +2,17 @@ infrastructure:
   env: dev
 
 spring:
-  application:
-    name: notification-service
+
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      kv:
+        enabled: true
+        backend: secret
+        default-context: ""
+        application-name: ""
 
   kafka:
     bootstrap-servers:

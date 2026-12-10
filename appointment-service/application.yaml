@@ -2,6 +2,18 @@ infrastructure:
   env: dev
 
 spring:
+
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      kv:
+        enabled: true
+        backend: secret
+        default-context: ""
+        application-name: ""
+
   datasource:
     url: jdbc:postgresql://localhost:5434/appointment_db
     username: postgres

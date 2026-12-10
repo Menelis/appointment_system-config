@@ -12,6 +12,17 @@ spring:
     caffeine:
       spec: maximumSize=5000,expireAfterWrite=24h,recordStats
 
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      kv:
+        enabled: true
+        backend: secret
+        default-context: ""
+        application-name: ""
+
   grpc:
     server:
       port: 9091
