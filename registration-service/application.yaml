@@ -9,10 +9,10 @@ auth-servers:
 
 app:
   realm: DEV
-  base-url: http://localhost:9090
-  enabled: true
-  connect-time-out-millis: 30000
-  oauth2: *oauth-keycloak
+  keycloak-admin:
+    base-url: http://localhost:9090
+    connect-time-out-millis: 30000
+    oauth2: *oauth-keycloak
 
 springdoc:
   api-docs:
