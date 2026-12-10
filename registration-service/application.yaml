@@ -1,3 +1,10 @@
+infrastructure:
+  env: dev
+
+spring:
+  config:
+    import[1]: vault://secret/appointment-system/shared/${infrastructure.env}
+
 auth-servers:
   keycloak: &oauth-keycloak
     token-url: http://localhost:9090/realms/${app.realm}/protocol/openid-connect/token

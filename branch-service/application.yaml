@@ -4,7 +4,14 @@ management:
       exposure:
         include: metrics, caches
 
+infrastructure:
+  env: dev
+
 spring:
+
+  config:
+    import[1]: vault://secret/appointment-system/shared/${infrastructure.env}
+
   cache:
     cache-names:
       - provinces

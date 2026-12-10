@@ -3,6 +3,9 @@ infrastructure:
 
 spring:
 
+  config:
+    import[1]: vault://secret/appointment-system/shared/${infrastructure.env}
+
   cloud:
     vault:
       uri: http://localhost:8200
