@@ -25,13 +25,6 @@ spring:
     username: postgres
     password: ${db_password}
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          jwk-set-uri: http://localhost:9090/realms/DEV/protocol/openid-connect/certs
-          issuer-uri: http://localhost:9090/realms/DEV
-
 springdoc:
   api-docs:
     path: /v3/api-docs
@@ -51,6 +44,14 @@ app:
     - "/v3/api-docs/**"
   admin-routes:
     - "/api/v1/admin/branches/**"
+
+  resource-server:
+    identity-providers:
+      -
+        issuer-uri: http://localhost:9090/realms/DEV
+        audiences:
+          - appointment-system-dev
+
 
 logging:
   level:
