@@ -87,4 +87,4 @@ app:
 
 logging:
   level:
-    co.appoimtment: trace
+    co.appointment: TRACE
