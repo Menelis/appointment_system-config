@@ -84,3 +84,7 @@ app:
     base-url: http://localhost:9090/admin/realms/DEV
     connect-timeout-millis: 30000
     oauth2: *auth-keycloak
+
+logging:
+  level:
+    co.appoimtment: trace
