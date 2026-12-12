@@ -66,7 +66,7 @@ app:
   white-list:
     - "/v3/api-docs/**"
     - "/swagger-ui/**"
-    - "/api/v1/auth/**" #Enable custom Auth endpoints(register,forgot-password,email-confirmation,password-reset) via gateway
+    - "/api/v1/auth/**" #Enable custom Auth endpoints(register) via gateway
   admin-routes:
     - "/api/v1/branch/admin/**"
 
