@@ -2,7 +2,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: metrics, caches
+        include: health,info,caches
 
 infrastructure:
   env: dev
