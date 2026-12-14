@@ -47,12 +47,12 @@ auth-servers:
 app:
   caches:
     -
-      name: branches
+      cache-name: branches
       maximum-size: 1000
       expire-after-write-in-minutes: 1440 # 24 hours
       record-stats: true
     -
-      name: slots
+      cache-name: slots
       maximum-size: 15
       expire-after-write-in-minutes: 1440 # 24 hours
       record-stats: true

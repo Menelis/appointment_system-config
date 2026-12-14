@@ -29,12 +29,12 @@ springdoc:
 app:
   caches:
     -
-      name: provinces
+      cache-name: provinces
       maximum-size: 20
       expire-after-write-in-minutes: 1440 # 24 hours
       record-stats: true
     -
-      name: cities
+      cache-name: cities
       maximum-size: 1000
       expire-after-write-in-minutes: 1440 # 24 hours
       record-stats: true
