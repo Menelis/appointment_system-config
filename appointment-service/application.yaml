@@ -91,3 +91,4 @@ app:
 logging:
   level:
     co.appointment: TRACE
+    org.springframework.cache: TRACE
