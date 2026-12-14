@@ -61,3 +61,5 @@ app:
 logging:
   level:
     org.springframework.cache: TRACE
+    io.grpc: TRACE
+    io.grpc.netty: TRACE

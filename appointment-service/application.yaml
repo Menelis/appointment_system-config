@@ -92,3 +92,5 @@ logging:
   level:
     co.appointment: TRACE
     org.springframework.cache: TRACE
+    io.grpc: TRACE
+    io.grpc.netty: TRACE
