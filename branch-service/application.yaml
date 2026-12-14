@@ -9,13 +9,6 @@ infrastructure:
 
 spring:
 
-  cache:
-    cache-names:
-      - provinces
-      - cities
-    caffeine:
-      spec: maximumSize=5000,expireAfterWrite=24h,recordStats
-
   grpc:
     server:
       port: 9091
@@ -34,6 +27,18 @@ springdoc:
     doc-expansion: none
 
 app:
+  caches:
+    -
+      name: provinces
+      maximum-size: 20
+      expire-after-write-in-minutes: 1440 # 24 hours
+      record-stats: true
+    -
+      name: cities
+      maximum-size: 1000
+      expire-after-write-in-minutes: 1440 # 24 hours
+      record-stats: true
+
   open-api:
     info:
       title: Appointment Branch Service

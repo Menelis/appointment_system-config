@@ -45,6 +45,17 @@ auth-servers:
       "password": "${appointment_service_user_password}"
 
 app:
+  caches:
+    -
+      name: branches
+      maximum-size: 1000
+      expire-after-write-in-minutes: 1440 # 24 hours
+      record-stats: true
+    -
+      name: slots
+      maximum-size: 15
+      expire-after-write-in-minutes: 1440 # 24 hours
+      record-stats: true
 
   # Keycloak Admin Api for user details
   keycloak-admin:
